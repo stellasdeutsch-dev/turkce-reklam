@@ -206,7 +206,7 @@
     ['Я полный ноль?', 'Подойдёт. Есть A0: алфавит, звуки, гармония гласных.'],
     ['Всё есть на YouTube бесплатно', 'Разбросано. Ты платишь не за контент, а за порядок.'],
     ['Сколько времени в день?', '20 минут. Каждый день.'],
-    ['Правда навсегда?', 'Да. $30 один раз. Без подписки.'],
+    ['Правда навсегда?', 'Да. 30 € один раз. Без подписки.'],
     ['Я из Казахстана. Как купить?', 'Напиши мне в <a href="https://wa.me/message/RCHLEOGGLZ5OC1" target="_blank" rel="noopener">WhatsApp</a>. Оформлю доступ напрямую.'],
   ];
 
@@ -504,18 +504,18 @@
   once($('#chaos'), () => $('#chaos').classList.add('go'), .3);
 
   // text scramble
-  const GL = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ%$0123456789';
+  const GL = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ%€0123456789';
   function scramble(el) {
     const txt = el.dataset.text || el.textContent; el.dataset.text = txt;
     if (reduce) return;
     let f = 0; const total = 22;
     const step = () => {
-      el.textContent = [...txt].map((c, i) => (c === ' ' || f > total * i / txt.length + 6) ? c : GL[Math.floor(Math.random() * GL.length)]).join('');
+      el.textContent = [...txt].map((c, i) => (c === ' ' || c === '\u00a0' || f > total * i / txt.length + 6) ? c : GL[Math.floor(Math.random() * GL.length)]).join('');
       if (++f <= total + 8) requestAnimationFrame(step); else el.textContent = txt;
     };
     step();
   }
-  $('#price-big').dataset.text = '$30';
+  $('#price-big').dataset.text = '30 €';
   $$('.scramble, #price-big').forEach(el => once(el, () => scramble(el), .6));
 
   // counters

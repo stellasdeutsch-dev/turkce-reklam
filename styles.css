@@ -483,7 +483,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 
 /* ---------- price ---------- */
 .price{overflow:hidden;text-align:center}
-.price-big{font-family:var(--f-d);font-weight:900;font-size:36vw;line-height:.85;margin:.1em 0 .1em;transform:skewX(-10deg);text-shadow:8px 8px 0 var(--red-d)}
+.price-big{font-family:var(--f-d);font-weight:900;font-size:28vw;line-height:.85;margin:.1em 0 .1em;white-space:nowrap;transform:skewX(-10deg);text-shadow:8px 8px 0 var(--red-d)}
 .math{max-width:520px;margin:0 auto}
 .math p{margin:.3rem 0;font-size:1.1rem}
 .ticks{list-style:none;padding:0;margin:1.2rem auto 1.4rem;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
